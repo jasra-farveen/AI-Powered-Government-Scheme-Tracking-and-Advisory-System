@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GovScheme — Dashboard</title>
+  <link rel="stylesheet" href="../css/dashboard.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- ===== TOP NAV ===== -->
+  <header class="topnav">
+    <div class="logo">
+      <span class="logo-icon">🇮🇳</span>
+      <span class="logo-text">GovScheme</span>
+    </div>
+    <nav class="top-links">
+      <a href="#" onclick="navigate('dashboard')" class="top-link active" id="nav-home"><i class="fa fa-home"></i> Home</a>
+      <a href="#" onclick="showModal('contactModal')" class="top-link"><i class="fa fa-phone"></i> Contact</a>
+      <a href="#" onclick="showModal('aboutModal')" class="top-link"><i class="fa fa-info-circle"></i> About</a>
+      <a href="#" onclick="showModal('notifModal')" class="top-link notif-btn" id="notifBtn">
+        <i class="fa fa-bell"></i>
+        <span class="notif-dot" id="notifDot"></span>
+      </a>
+    </nav>
+    <div class="user-pill" id="userPill">
+      <div class="user-avatar" id="userAvatar">G</div>
+      <span id="userDisplayName">Guest</span>
+      <button class="logout-btn" onclick="logout()"><i class="fa fa-sign-out-alt"></i></button>
+    </div>
+  </header>
+
+  <!-- ===== LAYOUT ===== -->
+  <div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+
+        <div class="sidebar-profile" id="sidebarProfile">
+          <div class="sp-avatar" id="spAvatar">G</div>
+          <div class="sp-info">
+            <div class="sp-name" id="spName">Guest</div>
+            <div class="sp-role" id="spRole">User</div>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <button class="nav-item active" id="si-dashboard" onclick="navigate('dashboard')">
+            <i class="fa fa-th-large"></i><span>Dashboard</span>
+          </button>
+          <button class="nav-item" id="si-registered" onclick="navigate('registered')">
+            <i class="fa fa-users"></i><span>Registered People</span>
+            <span class="nav-badge" id="peopleCount">0</span>
+          </button>
+          <button class="nav-item" id="si-schemes" onclick="navigate('schemes')">
+            <i class="fa fa-list-alt"></i><span>Schemes Available</span>
+            <span class="nav-badge green">12</span>
+          </button>
+          <button class="nav-item" id="si-eligibility" onclick="navigate('eligibility')">
+            <i class="fa fa-check-circle"></i><span>My Eligibility</span>
+          </button>
+          <button class="nav-item" id="si-notifications" onclick="navigate('notifications')">
+            <i class="fa fa-bell"></i><span>Notifications</span>
+            <span class="nav-badge red" id="notifCount">3</span>
+          </button>
+          <button class="nav-item" id="si-profile" onclick="navigate('profile')">
+            <i class="fa fa-user-circle"></i><span>My Profile</span>
+          </button>
+          <div class="sidebar-divider"></div>
+          <button class="nav-item chatbox-trigger" onclick="toggleChat()">
+            <i class="fa fa-comments"></i><span>AI Chatbot</span>
+            <span class="nav-badge pulse">AI</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="sidebar-scheme-tip" id="schemeTip">
+            <i class="fa fa-lightbulb"></i>
+            <span>Check your eligibility today!</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="mainContent">
+
+      <!-- === DASHBOARD PAGE === -->
+      <div class="page active" id="page-dashboard">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Dashboard Overview</h1>
+            <p class="page-sub">India's Government Scheme Fund Tracker</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn-outline" onclick="refreshDashboard()"><i class="fa fa-sync"></i> Refresh</button>
+            <button class="btn-primary" onclick="navigate('schemes')"><i class="fa fa-search"></i> Find Schemes</button>
+          </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid" id="statsGrid">
+          <div class="stat-card saffron">
+            <div class="sc-icon"><i class="fa fa-rupee-sign"></i></div>
+            <div class="sc-info">
+              <div class="sc-num" id="sc-total">₹12.4L Cr</div>
+              <div class="sc-label">Total Funds Distributed</div>
+              <div class="sc-change positive">▲ 8.2% from last year</div>
+            </div>
+          </div>
+          <div class="stat-card green">
+            <div class="sc-icon"><i class="fa fa-users"></i></div>
+            <div class="sc-info">
+              <div class="sc-num" id="sc-beneficiaries">2.4M+</div>
+              <div class="sc-label">Total Beneficiaries</div>
+              <div class="sc-change positive">▲ 12.4% this month</div>
+            </div>
+          </div>
+          <div class="stat-card blue">
+            <div class="sc-icon"><i class="fa fa-list-alt"></i></div>
+            <div class="sc-info">
+              <div class="sc-num">12</div>
+              <div class="sc-label">Active Schemes</div>
+              <div class="sc-change neutral">↔ 2 new this month</div>
+            </div>
+          </div>
+          <div class="stat-card purple">
+            <div class="sc-icon"><i class="fa fa-user-check"></i></div>
+            <div class="sc-info">
+              <div class="sc-num" id="sc-registered">0</div>
+              <div class="sc-label">Registered Citizens</div>
+              <div class="sc-change neutral">Platform users</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="charts-row">
+          <div class="chart-card wide">
+            <div class="chart-header">
+              <h3>Fund Distribution by Ministry (₹ Crore)</h3>
+              <span class="chart-tag">FY 2024–25</span>
+            </div>
+            <div class="bar-chart" id="barChart"></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-header"><h3>Category Breakdown</h3></div>
+            <div class="donut-chart" id="donutChart"></div>
+            <div class="donut-legend" id="donutLegend"></div>
+          </div>
+        </div>
+
+        <!-- Recent schemes + Activity -->
+        <div class="bottom-row">
+          <div class="recent-card">
+            <div class="card-header">
+              <h3><i class="fa fa-clock"></i> Recent Scheme Updates</h3>
+              <button class="btn-link" onclick="navigate('schemes')">View All →</button>
+            </div>
+            <div class="recent-list" id="recentSchemes"></div>
+          </div>
+          <div class="recent-card">
+            <div class="card-header">
+              <h3><i class="fa fa-bell"></i> Latest Notifications</h3>
+              <button class="btn-link" onclick="navigate('notifications')">View All →</button>
+            </div>
+            <div class="notif-list" id="notifList"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- === REGISTERED PEOPLE PAGE === -->
+      <div class="page" id="page-registered">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Registered Citizens</h1>
+            <p class="page-sub">All registered people on GovScheme platform</p>
+          </div>
+          <div class="header-actions">
+            <div class="search-box">
+              <i class="fa fa-search"></i>
+              <input type="text" id="peopleSearch" placeholder="Search by name, username..." oninput="filterPeople()"/>
+            </div>
+            <button class="btn-outline" onclick="exportPeople()"><i class="fa fa-download"></i> Export</button>
+          </div>
+        </div>
+        <div class="people-stats" id="peopleStats"></div>
+        <div class="table-wrapper">
+          <table class="data-table" id="peopleTable">
+            <thead>
+              <tr>
+                <th>#</th><th>Name</th><th>Username</th><th>Email</th>
+                <th>Phone</th><th>State</th><th>Occupation</th>
+                <th>Income</th><th>Age</th><th>Joined</th><th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="peopleTbody"></tbody>
+          </table>
+        </div>
+        <div class="no-data" id="noPeople" style="display:none">
+          <i class="fa fa-users fa-3x"></i>
+          <p>No registered citizens yet.</p>
+        </div>
+      </div>
+
+      <!-- === SCHEMES PAGE === -->
+      <div class="page" id="page-schemes">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Government Schemes</h1>
+            <p class="page-sub">Real Indian government schemes — check your eligibility</p>
+          </div>
+          <div class="header-actions">
+            <div class="search-box">
+              <i class="fa fa-search"></i>
+              <input type="text" id="schemeSearch" placeholder="Search schemes..." oninput="filterSchemes()"/>
+            </div>
+            <select class="filter-select" id="schemeCat" onchange="filterSchemes()">
+              <option value="">All Categories</option>
+              <option value="Agriculture">Agriculture</option>
+              <option value="Health">Health</option>
+              <option value="Education">Education</option>
+              <option value="Women">Women & Child</option>
+              <option value="Business">Business</option>
+              <option value="Housing">Housing</option>
+              <option value="Social">Social Welfare</option>
+            </select>
+          </div>
+        </div>
+        <div class="schemes-grid" id="schemesGrid"></div>
+      </div>
+
+      <!-- === ELIGIBILITY PAGE === -->
+      <div class="page" id="page-eligibility">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">My Eligibility</h1>
+            <p class="page-sub">Schemes you qualify for based on your profile</p>
+          </div>
+        </div>
+        <div id="eligibilityContent"></div>
+      </div>
+
+      <!-- === NOTIFICATIONS PAGE === -->
+      <div class="page" id="page-notifications">
+        <div class="page-header">
+          <div><h1 class="page-title">Notifications</h1><p class="page-sub">Latest scheme updates and alerts</p></div>
+          <button class="btn-outline" onclick="clearNotifications()"><i class="fa fa-check-double"></i> Mark All Read</button>
+        </div>
+        <div class="notif-full-list" id="notifFullList"></div>
+      </div>
+
+      <!-- === PROFILE PAGE === -->
+      <div class="page" id="page-profile">
+        <div class="page-header">
+          <div><h1 class="page-title">My Profile</h1><p class="page-sub">View and manage your account</p></div>
+        </div>
+        <div id="profileContent"></div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ===== AI CHATBOT ===== -->
+  <div class="chatbot-bubble" onclick="toggleChat()" id="chatBubble">
+    <i class="fa fa-robot"></i>
+    <span class="chat-notif-dot"></span>
+  </div>
+
+  <div class="chatbot-panel" id="chatPanel">
+    <div class="chat-header">
+      <div class="chat-title">
+        <div class="chat-avatar"><i class="fa fa-robot"></i></div>
+        <div>
+          <div class="chat-name">GovBot AI</div>
+          <div class="chat-status"><span class="online-dot"></span> Online</div>
+        </div>
+      </div>
+      <div class="chat-controls">
+        <button onclick="clearChat()" title="Clear chat"><i class="fa fa-trash"></i></button>
+        <button onclick="toggleChat()" title="Close"><i class="fa fa-times"></i></button>
+      </div>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg bot">
+        <div class="msg-avatar"><i class="fa fa-robot"></i></div>
+        <div class="msg-bubble">
+          👋 Hello! I'm <strong>GovBot</strong>, your AI assistant for Indian Government Schemes.<br/><br/>
+          Ask me anything like:<br/>
+          • "What schemes am I eligible for?"<br/>
+          • "Tell me about PM-KISAN"<br/>
+          • "How to apply for Ayushman Bharat?"<br/>
+          • "Schemes for farmers"
+        </div>
+      </div>
+    </div>
+    <div class="chat-suggestions" id="chatSuggestions">
+      <button onclick="sendSuggestion('Schemes for farmers')">Schemes for farmers</button>
+      <button onclick="sendSuggestion('Health schemes in India')">Health schemes</button>
+      <button onclick="sendSuggestion('Education scholarships')">Education</button>
+      <button onclick="sendSuggestion('Business loan schemes')">Business loans</button>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" id="chatInput" placeholder="Ask about any government scheme..." onkeydown="chatKey(event)"/>
+      <button class="send-btn" onclick="sendChat()"><i class="fa fa-paper-plane"></i></button>
+    </div>
+  </div>
+
+  <!-- ===== MODALS ===== -->
+  <div class="modal-overlay" id="contactModal" onclick="if(event.target===this)closeModal('contactModal')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('contactModal')"><i class="fa fa-times"></i></button>
+      <h2><i class="fa fa-phone"></i> Contact Us</h2>
+      <div class="contact-grid">
+        <div class="contact-item"><i class="fa fa-envelope"></i><div><strong>Email</strong><p>support@govscheme.in</p></div></div>
+        <div class="contact-item"><i class="fa fa-phone-alt"></i><div><strong>Helpline</strong><p>1800-111-555 (Toll Free)</p></div></div>
+        <div class="contact-item"><i class="fa fa-map-marker-alt"></i><div><strong>Office</strong><p>Ministry of Electronics, New Delhi</p></div></div>
+        <div class="contact-item"><i class="fa fa-clock"></i><div><strong>Hours</strong><p>Mon–Fri: 9AM–6PM IST</p></div></div>
+      </div>
+      <button class="btn-primary" onclick="closeModal('contactModal')">Close</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="aboutModal" onclick="if(event.target===this)closeModal('aboutModal')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('aboutModal')"><i class="fa fa-times"></i></button>
+      <h2>🇮🇳 About GovScheme</h2>
+      <p class="modal-text">GovScheme is India's trusted AI-powered platform to discover, track, and apply for government welfare schemes. We connect citizens to the benefits they deserve through intelligent eligibility matching and real-time updates.</p>
+      <div class="about-features">
+        <div><i class="fa fa-robot"></i><span>AI-Powered Advisory</span></div>
+        <div><i class="fa fa-shield-alt"></i><span>Secure & Private</span></div>
+        <div><i class="fa fa-sync"></i><span>Real-time Updates</span></div>
+        <div><i class="fa fa-check-circle"></i><span>Eligibility Checker</span></div>
+      </div>
+      <button class="btn-primary" onclick="closeModal('aboutModal')">Close</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="notifModal" onclick="if(event.target===this)closeModal('notifModal')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('notifModal')"><i class="fa fa-times"></i></button>
+      <h2><i class="fa fa-bell"></i> Quick Notifications</h2>
+      <div id="quickNotifList"></div>
+      <button class="btn-primary" onclick="closeModal('notifModal');navigate('notifications')">View All</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="personModal" onclick="if(event.target===this)closeModal('personModal')">
+    <div class="modal-box wide">
+      <button class="modal-close" onclick="closeModal('personModal')"><i class="fa fa-times"></i></button>
+      <div id="personModalContent"></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="schemeModal" onclick="if(event.target===this)closeModal('schemeModal')">
+    <div class="modal-box wide">
+      <button class="modal-close" onclick="closeModal('schemeModal')"><i class="fa fa-times"></i></button>
+      <div id="schemeModalContent"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

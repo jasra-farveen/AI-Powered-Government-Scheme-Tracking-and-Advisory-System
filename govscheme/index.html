@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GovScheme — India Scheme Tracker</title>
+  <link rel="stylesheet" href="css/auth.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+  <!-- Animated background -->
+  <div class="bg-layer">
+    <div class="circle c1"></div>
+    <div class="circle c2"></div>
+    <div class="circle c3"></div>
+    <div class="grain"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="auth-header">
+    <div class="logo">
+      <span class="logo-icon">🇮🇳</span>
+      <span class="logo-text">GovScheme</span>
+      <span class="logo-tag">India</span>
+    </div>
+    <nav class="header-nav">
+      <a href="#" onclick="showAbout()">About</a>
+      <a href="#" onclick="showContact()">Contact</a>
+      <a href="#" onclick="showHelp()">Help</a>
+    </nav>
+  </header>
+
+  <!-- Hero + Auth wrapper -->
+  <main class="auth-main">
+    <!-- Left hero -->
+    <section class="hero-section">
+      <div class="hero-badge">🏛️ Official Tracking Platform</div>
+      <h1 class="hero-title">Track Every<br/><span>Government<br/>Scheme</span><br/>You Deserve</h1>
+      <p class="hero-sub">AI-powered eligibility checks, real-time scheme updates, and smart advisory for every Indian citizen.</p>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">500+</span><span class="stat-label">Schemes</span></div>
+        <div class="stat"><span class="stat-num">₹12L Cr</span><span class="stat-label">Disbursed</span></div>
+        <div class="stat"><span class="stat-num">2.4M+</span><span class="stat-label">Citizens</span></div>
+      </div>
+      <div class="hero-tags">
+        <span>PM-KISAN</span><span>Ayushman Bharat</span><span>Mudra Yojana</span><span>Beti Bachao</span>
+      </div>
+    </section>
+
+    <!-- Right auth card -->
+    <section class="auth-section">
+      <div class="auth-card" id="authCard">
+
+        <!-- Toggle tabs -->
+        <div class="auth-tabs">
+          <button class="tab-btn active" id="loginTab" onclick="showLogin()">Login</button>
+          <button class="tab-btn" id="signupTab" onclick="showSignup()">Sign Up</button>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <div id="loginForm" class="form-panel active">
+          <h2>Welcome Back</h2>
+          <p class="form-sub">Login to your GovScheme account</p>
+          <div class="input-group">
+            <i class="fa fa-user"></i>
+            <input type="text" id="loginUsername" placeholder="Username" />
+          </div>
+          <div class="input-group">
+            <i class="fa fa-lock"></i>
+            <input type="password" id="loginPassword" placeholder="Password" />
+            <button class="eye-btn" onclick="togglePass('loginPassword', this)"><i class="fa fa-eye"></i></button>
+          </div>
+          <div class="form-options">
+            <label><input type="checkbox"/> Remember me</label>
+            <a href="#" class="forgot-link">Forgot Password?</a>
+          </div>
+          <button class="auth-btn" onclick="handleLogin()"><span>Login</span> <i class="fa fa-arrow-right"></i></button>
+          <p class="switch-link">Don't have an account? <a href="#" onclick="showSignup()">Sign Up</a></p>
+          <div class="divider"><span>or continue with</span></div>
+          <div class="social-login">
+            <button onclick="guestLogin()"><i class="fa fa-user-circle"></i> Guest Access</button>
+          </div>
+          <div id="loginError" class="error-msg"></div>
+        </div>
+
+        <!-- SIGNUP FORM -->
+        <div id="signupForm" class="form-panel">
+          <h2>Create Account</h2>
+          <p class="form-sub">Join thousands of citizens tracking their schemes</p>
+          <div class="signup-grid">
+            <div class="input-group">
+              <i class="fa fa-id-card"></i>
+              <input type="text" id="su_name" placeholder="Full Name *" />
+            </div>
+            <div class="input-group">
+              <i class="fa fa-envelope"></i>
+              <input type="email" id="su_email" placeholder="Email Address *" />
+            </div>
+            <div class="input-group">
+              <i class="fa fa-calendar"></i>
+              <input type="date" id="su_dob" placeholder="Date of Birth *" />
+            </div>
+            <div class="input-group">
+              <i class="fa fa-phone"></i>
+              <input type="tel" id="su_phone" placeholder="Phone Number *" />
+            </div>
+            <div class="input-group full">
+              <i class="fa fa-map-marker-alt"></i>
+              <input type="text" id="su_address" placeholder="Full Address *" />
+            </div>
+            <div class="input-group">
+              <i class="fa fa-user"></i>
+              <input type="text" id="su_username" placeholder="Choose Username *" />
+            </div>
+            <div class="input-group">
+              <i class="fa fa-lock"></i>
+              <input type="password" id="su_password" placeholder="Password *" />
+            </div>
+            <div class="input-group">
+              <i class="fa fa-heart"></i>
+              <select id="su_married">
+                <option value="">Marital Status *</option>
+                <option value="Single">Single</option>
+                <option value="Married">Married</option>
+                <option value="Widowed">Widowed</option>
+                <option value="Divorced">Divorced</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <i class="fa fa-venus-mars"></i>
+              <select id="su_gender">
+                <option value="">Gender *</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <i class="fa fa-rupee-sign"></i>
+              <select id="su_income">
+                <option value="">Annual Income *</option>
+                <option value="below1">Below ₹1 Lakh</option>
+                <option value="1to3">₹1–3 Lakh</option>
+                <option value="3to5">₹3–5 Lakh</option>
+                <option value="above5">Above ₹5 Lakh</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <i class="fa fa-briefcase"></i>
+              <select id="su_occupation">
+                <option value="">Occupation *</option>
+                <option value="Farmer">Farmer</option>
+                <option value="Self-Employed">Self-Employed</option>
+                <option value="Salaried">Salaried</option>
+                <option value="Student">Student</option>
+                <option value="Unemployed">Unemployed</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <i class="fa fa-map"></i>
+              <select id="su_state">
+                <option value="">State *</option>
+                <option>Andhra Pradesh</option><option>Tamil Nadu</option><option>Karnataka</option>
+                <option>Maharashtra</option><option>Uttar Pradesh</option><option>Bihar</option>
+                <option>West Bengal</option><option>Rajasthan</option><option>Gujarat</option>
+                <option>Kerala</option><option>Madhya Pradesh</option><option>Other</option>
+              </select>
+            </div>
+          </div>
+          <label class="terms-check">
+            <input type="checkbox" id="su_terms"/> I agree to the <a href="#">Terms & Privacy Policy</a>
+          </label>
+          <button class="auth-btn" onclick="handleSignup()"><span>Create Account</span> <i class="fa fa-user-plus"></i></button>
+          <p class="switch-link">Already have an account? <a href="#" onclick="showLogin()">Login</a></p>
+          <div id="signupError" class="error-msg"></div>
+          <div id="signupSuccess" class="success-msg"></div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast"></div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>
